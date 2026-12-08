@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PULA 卸妆膜片 · 一片即净，遇水即溶</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6faf6;
+      --bg-card: #ffffff;
+      --bg-soft: #eaf4ec;
+      --text: #16281c;
+      --text-muted: #526b5a;
+      --accent: #2e8b57;
+      --accent-light: #4eb87a;
+      --accent-glow: rgba(46, 139, 87, 0.22);
+      --border: rgba(22, 40, 28, 0.1);
+      --shadow: 0 18px 45px rgba(22, 40, 28, 0.08);
+      --font-sans: 'Noto Sans SC', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Noto Serif SC', 'Noto Serif KR', Georgia, serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0e1812;
+      --bg-card: #15241b;
+      --bg-soft: #1b2f23;
+      --text: #e8f3ec;
+      --text-muted: #98b3a1;
+      --accent: #4ec982;
+      --accent-light: #76e0a1;
+      --accent-glow: rgba(78, 201, 130, 0.25);
+      --border: rgba(232, 243, 236, 0.12);
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    /* Scroll Progress Bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-light));
+      z-index: 1000;
+      transition: width 0.1s linear;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-logo {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .brand-tag {
+      font-size: 0.72rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    nav.nav-links {
+      display: flex;
+      gap: 1.6rem;
+    }
+
+    nav.nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.25s;
+    }
+
+    nav.nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    /* Language Switcher */
+    .lang-switcher {
+      display: inline-flex;
+      background: var(--bg-soft);
+      padding: 0.22rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 2px 8px var(--accent-glow);
+    }
+
+    .lang-btn:hover:not(.active) {
+      color: var(--text);
+    }
+
+    .theme-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: transform 0.25s, background 0.25s;
+    }
+
+    .theme-btn:hover {
+      transform: scale(1.06);
+    }
+
+    /* Sections */
+    section {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 5rem 1.5rem;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 3.2rem;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-serif);
+      line-height: 1.25;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding-top: 4.5rem;
+      padding-bottom: 5.5rem;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 4.6vw, 3.5rem);
+      margin-bottom: 1.1rem;
+    }
+
+    .hero p.lead {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.85rem 1.75rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 25px var(--accent-glow);
+      transition: transform 0.25s, background 0.25s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: var(--accent-light);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-card);
+      color: var(--text);
+      padding: 0.85rem 1.65rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .hero-badges span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .hero-visual {
+      position: relative;
+      background: radial-gradient(circle at 30% 30%, var(--bg-soft), var(--bg-card));
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 380px;
+    }
+
+    .film-card-mockup {
+      width: 210px;
+      height: 270px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.65), rgba(78, 184, 122, 0.18));
+      border: 1.5px solid rgba(46, 139, 87, 0.35);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.4rem;
+      box-shadow: 0 20px 40px rgba(46, 139, 87, 0.15);
+      animation: floatCard 4.5s ease-in-out infinite;
+    }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+
+    .film-card-mockup .top-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .film-card-mockup .center-sheet {
+      width: 110px;
+      height: 110px;
+      margin: 0 auto;
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.85), rgba(215, 243, 224, 0.55));
+      border: 1px dashed var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 600;
+      text-align: center;
+      padding: 0.5rem;
+    }
+
+    .film-card-mockup .bottom-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* Interactive Dissolution Demo */
+    .demo-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .stage-canvas {
+      position: relative;
+      height: 310px;
+      border-radius: 22px;
+      background: radial-gradient(circle at center, var(--bg-soft) 0%, var(--bg) 100%);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .film-sheet {
+      width: 150px;
+      height: 150px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.88), rgba(164, 226, 187, 0.45));
+      border: 1.5px solid var(--accent);
+      box-shadow: 0 12px 30px var(--accent-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--accent);
+      transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 2;
+    }
+
+    .film-sheet.softening {
+      transform: scale(1.08);
+      border-radius: 42% 58% 52% 48% / 48% 45% 55% 52%;
+      background: linear-gradient(135deg, rgba(132, 222, 169, 0.65), rgba(78, 184, 122, 0.35));
+    }
+
+    .film-sheet.dissolved {
+      transform: scale(1.55);
+      opacity: 0;
+      filter: blur(12px);
+    }
+
+    .essence-pool {
+      position: absolute;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(78, 184, 122, 0.42) 0%, rgba(78, 184, 122, 0) 72%);
+      transform: scale(0.2);
+      opacity: 0;
+      transition: all 1s ease;
+      z-index: 1;
+    }
+
+    .essence-pool.active {
+      transform: scale(1.2);
+      opacity: 1;
+    }
+
+    .water-drop {
+      position: absolute;
+      top: -30px;
+      width: 18px;
+      height: 24px;
+      background: #48b8ff;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      opacity: 0;
+      z-index: 4;
+    }
+
+    .water-drop.dropping {
+      animation: dropFall 0.65s ease-in forwards;
+    }
+
+    @keyframes dropFall {
+      0% { top: -20px; opacity: 1; transform: scale(0.8); }
+      80% { top: 135px; opacity: 1; transform: scale(1.05); }
+      100% { top: 150px; opacity: 0; transform: scale(1.4); }
+    }
+
+    .ripple {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid rgba(72, 184, 255, 0.75);
+      opacity: 0;
+      z-index: 3;
+    }
+
+    .ripple.active {
+      animation: rippleOut 1.2s ease-out forwards;
+    }
+
+    @keyframes rippleOut {
+      0% { transform: scale(0.5); opacity: 0.9; }
+      100% { transform: scale(5.5); opacity: 0; }
+    }
+
+    .stage-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stage-item {
+      padding: 1rem 1.2rem;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .stage-item.active {
+      border-color: var(--accent);
+      background: var(--bg-soft);
+    }
+
+    .stage-item h4 {
+      font-size: 0.98rem;
+      margin-bottom: 0.25rem;
+      color: var(--text);
+    }
+
+    .stage-item p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .demo-controls {
+      display: flex;
+      gap: 0.8rem;
+    }
+
+    /* Grids */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.4rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.6rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 1.8rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+    }
+
+    .step-num {
+      display: inline-block;
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.8rem;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Marquee */
+    .marquee-wrap {
+      overflow: hidden;
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 0;
+      margin: 2rem 0;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 2.5rem;
+      animation: scrollMarquee 26s linear infinite;
+      font-weight: 600;
+      color: var(--accent);
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+    }
+
+    @keyframes scrollMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Pricing */
+    .price-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .price-card.featured {
+      border: 2px solid var(--accent);
+      background: linear-gradient(180deg, var(--bg-soft), var(--bg-card));
+    }
+
+    .badge-pop {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .price-val {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0.8rem 0;
+    }
+
+    .price-list {
+      list-style: none;
+      margin: 1rem 0 1.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .price-list li::before {
+      content: "✓ ";
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* CTA Banner */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--accent), #1e633c);
+      color: #fff;
+      border-radius: 28px;
+      padding: 3.5rem 2rem;
+      text-align: center;
+      box-shadow: 0 22px 50px var(--accent-glow);
+    }
+
+    .cta-banner h2 {
+      font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+      margin-bottom: 0.8rem;
+    }
+
+    .cta-banner p {
+      opacity: 0.9;
+      max-width: 540px;
+      margin: 0 auto 1.8rem;
+    }
+
+    .cta-banner .btn-white {
+      background: #fff;
+      color: #16281c;
+      padding: 0.9rem 2rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      display: inline-block;
+      transition: transform 0.25s;
+    }
+
+    .cta-banner .btn-white:hover {
+      transform: translateY(-2px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    /* Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .hero, .demo-box {
+        grid-template-columns: 1fr;
+      }
+      .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      nav.nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .grid-4 {
+        grid-template-columns: 1fr;
+      }
+      .nav-inner {
+        padding: 0.75rem 1rem;
+      }
+      .brand-tag {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header>
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-logo">PULA</span>
+        <span class="brand-tag" data-i18n="brandTag">食品级可溶卸妆膜片</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#dissolve" data-i18n="navDissolve">遇水即溶</a>
+        <a href="#steps" data-i18n="navSteps">使用步骤</a>
+        <a href="#why" data-i18n="navWhy">核心优势</a>
+        <a href="#ing" data-i18n="navIng">安心成分</a>
+        <a href="#pricing" data-i18n="navPricing">规格选择</a>
+      </nav>
+
+      <div class="nav-controls">
+        <div class="lang-switcher" role="group" aria-label="Language Switcher">
+          <button class="lang-btn active" data-lang-btn="zh" onclick="setLanguage('zh')">中文</button>
+          <button class="lang-btn" data-lang-btn="en" onclick="setLanguage('en')">EN</button>
+          <button class="lang-btn" data-lang-btn="ko" onclick="setLanguage('ko')">한국어</button>
+        </div>
+        <button class="theme-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle Dark/Light Mode">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero reveal">
+      <div>
+        <div class="hero-pill" data-i18n="heroPill">FOOD × BEAUTY FUSION · 革新固态卸妆</div>
+        <h1 data-i18n="heroTitle">一片即净，<br>遇水即溶。</h1>
+        <p class="lead" data-i18n="heroLead">
+          采用食品级普鲁兰多糖基底打造超薄半透明干膜。随身携带零漏液负担，遇水瞬间唤醒休眠活性成分，化作温和净澈的卸妆精华。
+        </p>
+        <div class="hero-actions">
+          <a href="#dissolve" class="btn-primary" data-i18n="heroBtnDemo">体验遇水即溶 →</a>
+          <a href="#pricing" class="btn-secondary" data-i18n="heroBtnSpec">查看规格套装</a>
+        </div>
+        <div class="hero-badges">
+          <span data-i18n="badge1">🌿 食品级普鲁兰多糖基底</span>
+          <span data-i18n="badge2">💧 独立单片密封防潮</span>
+          <span data-i18n="badge3">🛡️ 0 传统防腐剂添加</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="film-card-mockup">
+          <div class="top-tag">PULA · SOLUBLE FILM</div>
+          <div class="center-sheet" data-i18n="mockupCenter">0.08mm<br>轻薄干膜</div>
+          <div class="bottom-meta">
+            <span>PULLULAN BASE</span>
+            <span>1 SHEET / USE</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Dissolution Demo -->
+    <section id="dissolve" class="reveal">
+      <div class="section-header">
+        <span class="eyebrow" data-i18n="demoEyebrow">INTERACTIVE LAB · 溶解实验室</span>
+        <h2 data-i18n="demoTitle">亲眼见证“干膜变精华”的 3 秒蜕变</h2>
+        <p data-i18n="demoSubtitle">点击下方按钮滴入一滴清水，观察 PULA 卸妆膜片如何从固态干膜释放出高活性卸妆精华。</p>
+      </div>
+
+      <div class="demo-box">
+        <div class="stage-canvas" id="stageCanvas">
+          <div class="water-drop" id="waterDrop"></div>
+          <div class="ripple" id="ripple1"></div>
+          <div class="essence-pool" id="essencePool"></div>
+          <div class="film-sheet" id="filmSheet" data-i18n="filmLabel">PULA 干膜片</div>
+        </div>
+
+        <div>
+          <div class="stage-steps">
+            <div class="stage-item active" id="stage0" onclick="setStage(0)">
+              <h4 data-i18n="stage0Title">01 · 干膜状态：轻薄、不漏液，随身携带</h4>
+              <p data-i18n="stage0Desc">无水休眠锁鲜技术，锁住植物洁颜活性，放进口袋或登机随身包毫无压力。</p>
+            </div>
+            <div class="stage-item" id="stage1" onclick="setStage(1)">
+              <h4 data-i18n="stage1Title">02 · 遇水接触：膜体软化，活性被唤醒</h4>
+              <p data-i18n="stage1Desc">普鲁兰多糖高亲水结构在接触温水瞬间迅速吸水润胀，结构瓦解。</p>
+            </div>
+            <div class="stage-item" id="stage2" onclick="setStage(2)">
+              <h4 data-i18n="stage2Title">03 · 完全溶解：化作卸妆精华，上脸按摩</h4>
+              <p data-i18n="stage2Desc">0 残留膜感，转化为丝滑水感精华液，轻松乳化彩妆与防晒并温水洗净。</p>
+            </div>
+          </div>
+
+          <div class="demo-controls">
+            <button class="btn-primary" id="dropBtn" onclick="triggerDissolve()" data-i18n="btnDrop">💧 滴一滴水</button>
+            <button class="btn-secondary" onclick="resetDemo()" data-i18n="btnReset">↺ 重置干膜</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Usage Steps -->
+    <section id="steps" class="reveal">
+      <div class="section-header">
+        <span class="eyebrow" data-i18n="stepsEyebrow">HOW TO USE · 极简四步</span>
+        <h2 data-i18n="stepsTitle">无需化妆棉，掌心揉出卸妆精华</h2>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <span class="step-num">01</span>
+          <h3 data-i18n="step1Title">干手取片</h3>
+          <p data-i18n="step1Desc">撕开独立铝箔密封袋，干手取出 1 片 PULA 卸妆膜片置于掌心。</p>
+        </div>
+        <div class="card">
+          <span class="step-num">02</span>
+          <h3 data-i18n="step2Title">加水唤醒</h3>
+          <p data-i18n="step2Desc">向掌心加入约 2–3ml 温水，膜片在 3 秒内迅速融化为水感精华。</p>
+        </div>
+        <div class="card">
+          <span class="step-num">03</span>
+          <h3 data-i18n="step3Title">打圈溶妆</h3>
+          <p data-i18n="step3Desc">将精华液涂抹于干燥面部，轻柔打圈按摩 30 秒溶解彩妆与油脂。</p>
+        </div>
+        <div class="card">
+          <span class="step-num">04</span>
+          <h3 data-i18n="step4Title">温水净澈</h3>
+          <p data-i18n="step4Desc">用清水冲洗干净，肌肤水润透亮不紧绷，无需二次过度清洁。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee-wrap">
+      <div class="marquee-track" id="marqueeTrack">
+        <span>FOOD-GRADE PULLULAN · 食品级普鲁兰多糖</span>
+        <span>•</span>
+        <span>ZERO LEAKAGE · 差旅登机零漏液</span>
+        <span>•</span>
+        <span>DISSOLVES IN 3 SECONDS · 遇水 3 秒即溶</span>
+        <span>•</span>
+        <span>PRESERVATIVE-FREE · 无传统防腐剂</span>
+        <span>•</span>
+        <span>FOOD-GRADE PULLULAN · 食品级普鲁兰多糖</span>
+        <span>•</span>
+        <span>ZERO LEAKAGE · 差旅登机零漏液</span>
+        <span>•</span>
+        <span>DISSOLVES IN 3 SECONDS · 遇水 3 秒即溶</span>
+        <span>•</span>
+        <span>PRESERVATIVE-FREE · 无传统防腐剂</span>
+      </div>
+    </div>
+
+    <!-- Why PULA & Ingredients -->
+    <section id="why" class="reveal">
+      <div class="section-header">
+        <span class="eyebrow" data-i18n="whyEyebrow">WHY PULA · 为什么选择膜片</span>
+        <h2 data-i18n="whyTitle">重新定义干净、轻盈与便携</h2>
+      </div>
+
+      <div class="grid-3" id="ing">
+        <div class="card">
+          <h3 data-i18n="why1Title">食品级成膜科技</h3>
+          <p data-i18n="why1Desc">以天然发酵来源的食品级普鲁兰多糖作为成膜骨架，安全温和，敏弱肌也能安心使用。</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="why2Title">无水锁鲜，配方更纯净</h3>
+          <p data-i18n="why2Desc">去除传统卸妆液中高达 70% 的水与多余防腐体系，每次拆封都是新鲜第一刻。</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="why3Title">差旅健身口袋随行</h3>
+          <p data-i18n="why3Desc">薄至 0.08mm，不受航空液体容量限制，出差、露营、健身房随手塞几片即可出发。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing / Specifications -->
+    <section id="pricing" class="reveal">
+      <div class="section-header">
+        <span class="eyebrow" data-i18n="priceEyebrow">SPECIFICATIONS · 规格与组合</span>
+        <h2 data-i18n="priceTitle">选择适合你的随身净颜方案</h2>
+      </div>
+
+      <div class="grid-3">
+        <div class="card price-card">
+          <div>
+            <h3 data-i18n="plan1Name">随身体验装 · 7 片</h3>
+            <div class="price-val">¥39</div>
+            <ul class="price-list">
+              <li data-i18n="plan1F1">7 片独立防潮铝箔包装</li>
+              <li data-i18n="plan1F2">适合短期出差或周末旅行</li>
+              <li data-i18n="plan1F3">轻松放入卡包与随身小包</li>
+            </ul>
+          </div>
+          <a href="#cta" class="btn-secondary" style="justify-content:center;" data-i18n="planBtn">立即选购</a>
+        </div>
+
+        <div class="card price-card featured">
+          <span class="badge-pop" data-i18n="planPop">人气推荐</span>
+          <div>
+            <h3 data-i18n="plan2Name">日常净颜盒 · 30 片</h3>
+            <div class="price-val">¥129</div>
+            <ul class="price-list">
+              <li data-i18n="plan2F1">30 片月度装 + 便携金属收纳盒</li>
+              <li data-i18n="plan2F2">单片低至 ¥4.3，性价比之选</li>
+              <li data-i18n="plan2F3">全脸淡妆与防晒一片轻松卸净</li>
+            </ul>
+          </div>
+          <a href="#cta" class="btn-primary" style="justify-content:center;" data-i18n="planBtn">立即选购</a>
+        </div>
+
+        <div class="card price-card">
+          <div>
+            <h3 data-i18n="plan3Name">囤货礼享装 · 60 片</h3>
+            <div class="price-val">¥229</div>
+            <ul class="price-list">
+              <li data-i18n="plan3F1">30 片正装 × 2 盒 + 体验装 7 片</li>
+              <li data-i18n="plan3F2">居家与差旅双场景全覆盖</li>
+              <li data-i18n="plan3F3">赠定制防水旅行洗漱收纳袋</li>
+            </ul>
+          </div>
+          <a href="#cta" class="btn-secondary" style="justify-content:center;" data-i18n="planBtn">立即选购</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="cta" class="reveal">
+      <div class="cta-banner">
+        <h2 data-i18n="ctaTitle">让每一次卸妆，都像清水拂面般轻盈</h2>
+        <p data-i18n="ctaDesc">告别沉重瓶罐与漏液烦恼，立即开启 PULA 食品级可溶卸妆新体验。</p>
+        <a href="#pricing" class="btn-white" data-i18n="ctaBtn">立即体验 PULA 卸妆膜片</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p data-i18n="footerText">© 2026 PULA Beauty Lab · 食品级普鲁兰多糖可溶卸妆膜片 · All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    const translations = {
+      zh: {
+        pageTitle: "PULA 卸妆膜片 · 一片即净，遇水即溶",
+        brandTag: "食品级可溶卸妆膜片",
+        navDissolve: "遇水即溶",
+        navSteps: "使用步骤",
+        navWhy: "核心优势",
+        navIng: "安心成分",
+        navPricing: "规格选择",
+        heroPill: "FOOD × BEAUTY FUSION · 革新固态卸妆",
+        heroTitle: "一片即净，<br>遇水即溶。",
+        heroLead: "采用食品级普鲁兰多糖基底打造超薄半透明干膜。随身携带零漏液负担，遇水瞬间唤醒休眠活性成分，化作温和净澈的卸妆精华。",
+        heroBtnDemo: "体验遇水即溶 →",
+        heroBtnSpec: "查看规格套装",
+        badge1: "🌿 食品级普鲁兰多糖基底",
+        badge2: "💧 独立单片密封防潮",
+        badge3: "🛡️ 0 传统防腐剂添加",
+        mockupCenter: "0.08mm<br>轻薄干膜",
+        demoEyebrow: "INTERACTIVE LAB · 溶解实验室",
+        demoTitle: "亲眼见证“干膜变精华”的 3 秒蜕变",
+        demoSubtitle: "点击下方按钮滴入一滴清水，观察 PULA 卸妆膜片如何从固态干膜释放出高活性卸妆精华。",
+        filmLabel: "PULA 干膜片",
+        stage0Title: "01 · 干膜状态：轻薄、不漏液，随身携带",
+        stage0Desc: "无水休眠锁鲜技术，锁住植物洁颜活性，放进口袋或登机随身包毫无压力。",
+        stage1Title: "02 · 遇水接触：膜体软化，活性被唤醒",
+        stage1Desc: "普鲁兰多糖高亲水结构在接触温水瞬间迅速吸水润胀，结构瓦解。",
+        stage2Title: "03 · 完全溶解：化作卸妆精华，上脸按摩",
+        stage2Desc: "0 残留膜感，转化为丝滑水感精华液，轻松乳化彩妆与防晒并温水洗净。",
+        btnDrop: "💧 滴一滴水",
+        btnReset: "↺ 重置干膜",
+        stepsEyebrow: "HOW TO USE · 极简四步",
+        stepsTitle: "无需化妆棉，掌心揉出卸妆精华",
+        step1Title: "干手取片",
+        step1Desc: "撕开独立铝箔密封袋，干手取出 1 片 PULA 卸妆膜片置于掌心。",
+        step2Title: "加水唤醒",
+        step2Desc: "向掌心加入约 2–3ml 温水，膜片在 3 秒内迅速融化为水感精华。",
+        step3Title: "打圈溶妆",
+        step3Desc: "将精华液涂抹于干燥面部，轻柔打圈按摩 30 秒溶解彩妆与油脂。",
+        step4Title: "温水净澈",
+        step4Desc: "用清水冲洗干净，肌肤水润透亮不紧绷，无需二次过度清洁。",
+        whyEyebrow: "WHY PULA · 为什么选择膜片",
+        whyTitle: "重新定义干净、轻盈与便携",
+        why1Title: "食品级成膜科技",
+        why1Desc: "以天然发酵来源的食品级普鲁兰多糖作为成膜骨架，安全温和，敏弱肌也能安心使用。",
+        why2Title: "无水锁鲜，配方更纯净",
+        why2Desc: "去除传统卸妆液中高达 70% 的水与多余防腐体系，每次拆封都是新鲜第一刻。",
+        why3Title: "差旅健身口袋随行",
+        why3Desc: "薄至 0.08mm，不受航空液体容量限制，出差、露营、健身房随手塞几片即可出发。",
+        priceEyebrow: "SPECIFICATIONS · 规格与组合",
+        priceTitle: "选择适合你的随身净颜方案",
+        plan1Name: "随身体验装 · 7 片",
+        plan1F1: "7 片独立防潮铝箔包装",
+        plan1F2: "适合短期出差或周末旅行",
+        plan1F3: "轻松放入卡包与随身小包",
+        planPop: "人气推荐",
+        plan2Name: "日常净颜盒 · 30 片",
+        plan2F1: "30 片月度装 + 便携金属收纳盒",
+        plan2F2: "单片低至 ¥4.3，性价比之选",
+        plan2F3: "全脸淡妆与防晒一片轻松卸净",
+        plan3Name: "囤货礼享装 · 60 片",
+        plan3F1: "30 片正装 × 2 盒 + 体验装 7 片",
+        plan3F2: "居家与差旅双场景全覆盖",
+        plan3F3: "赠定制防水旅行洗漱收纳袋",
+        planBtn: "立即选购",
+        ctaTitle: "让每一次卸妆，都像清水拂面般轻盈",
+        ctaDesc: "告别沉重瓶罐与漏液烦恼，立即开启 PULA 食品级可溶卸妆新体验。",
+        ctaBtn: "立即体验 PULA 卸妆膜片",
+        footerText: "© 2026 PULA Beauty Lab · 食品级普鲁兰多糖可溶卸妆膜片 · All Rights Reserved."
+      },
+      en: {
+        pageTitle: "PULA Makeup Removing Film · Clean in One Sheet, Dissolves on Contact",
+        brandTag: "Food-Grade Soluble Cleansing Film",
+        navDissolve: "Dissolution",
+        navSteps: "How to Use",
+        navWhy: "Highlights",
+        navIng: "Ingredients",
+        navPricing: "Plans",
+        heroPill: "FOOD × BEAUTY FUSION · SOLID CLEANSING INNOVATION",
+        heroTitle: "Clean in one sheet,<br>dissolves in water.",
+        heroLead: "Crafted with a food-grade pullulan polysaccharide base into an ultra-thin dry film. Zero leaks on the go—water awakens dormant actives into a gentle makeup-removing essence.",
+        heroBtnDemo: "Try Water Demo →",
+        heroBtnSpec: "View Sets",
+        badge1: "🌿 Food-Grade Pullulan Base",
+        badge2: "💧 Individually Sealed Sheets",
+        badge3: "🛡️ Zero Traditional Preservatives",
+        mockupCenter: "0.08mm<br>Ultra-Thin Film",
+        demoEyebrow: "INTERACTIVE LAB · DISSOLUTION DEMO",
+        demoTitle: "Witness the 3-Second Dry-Film-to-Essence Transformation",
+        demoSubtitle: "Click the button below to add a drop of water and watch PULA dissolve from a solid dry film into an active cleansing essence.",
+        filmLabel: "PULA Dry Film",
+        stage0Title: "01 · Dry Film State: Ultra-thin, leak-proof & pocket-ready",
+        stage0Desc: "Waterless dormancy locks in botanical cleansing actives—slip it into a pocket or carry-on with zero spill risk.",
+        stage1Title: "02 · Contact with Water: Film softens & actives awaken",
+        stage1Desc: "Hydrophilic pullulan rapidly absorbs warm water upon contact, softening and unlocking its structure.",
+        stage2Title: "03 · Full Dissolution: Transforms into facial cleansing essence",
+        stage2Desc: "Zero film residue—becomes a silky essence that effortlessly emulsifies makeup and sunscreen.",
+        btnDrop: "💧 Drop Water",
+        btnReset: "↺ Reset Film",
+        stepsEyebrow: "HOW TO USE · 4 SIMPLE STEPS",
+        stepsTitle: "No Cotton Pads Needed—Activate in Your Palm",
+        step1Title: "Take with Dry Hands",
+        step1Desc: "Tear open one moisture-proof sachet and place a single PULA sheet onto a dry palm.",
+        step2Title: "Awaken with Water",
+        step2Desc: "Add 2–3ml of warm water; the film melts into a watery essence within 3 seconds.",
+        step3Title: "Massage & Melt Makeup",
+        step3Desc: "Apply the essence onto dry skin and gently massage in circular motions for 30 seconds.",
+        step4Title: "Rinse Clean",
+        step4Desc: "Rinse thoroughly with water for refreshed, hydrated skin without tightness.",
+        whyEyebrow: "WHY PULA · REDEFINING CLEANSING",
+        whyTitle: "Clean, Weightless, and Effortlessly Portable",
+        why1Title: "Food-Grade Film Technology",
+        why1Desc: "Built on naturally fermented food-grade pullulan—gentle enough even for sensitive skin.",
+        why2Title: "Waterless Freshness Lock",
+        why2Desc: "Eliminates up to 70% water and harsh preservatives found in liquid removers; fresh every single time.",
+        why3Title: "Travel & Gym Friendly",
+        why3Desc: "At 0.08mm thin, it bypasses airline liquid limits—ideal for flights, camping, and gym bags.",
+        priceEyebrow: "SPECIFICATIONS · PACK OPTIONS",
+        priceTitle: "Choose Your Daily & Travel Cleansing Set",
+        plan1Name: "Travel Trial · 7 Sheets",
+        plan1F1: "7 individually sealed foil sachets",
+        plan1F2: "Ideal for weekend getaways & short trips",
+        plan1F3: "Fits effortlessly in cardholders or clutches",
+        planPop: "Most Popular",
+        plan2Name: "Daily Box · 30 Sheets",
+        plan2F1: "30-sheet monthly box + sleek metal carry case",
+        plan2F2: "Best everyday value for daily cleansing",
+        plan2F3: "Removes everyday makeup & UV sunscreen in one sheet",
+        plan3Name: "Value Bundle · 60 Sheets",
+        plan3F1: "2 × 30-sheet boxes + 7-sheet travel pack",
+        plan3F2: "Complete coverage for home & travel",
+        plan3F3: "Includes complimentary waterproof travel pouch",
+        planBtn: "Select Pack",
+        ctaTitle: "Make Every Cleanse as Light as Clear Water",
+        ctaDesc: "Leave bulky bottles and leaks behind. Experience PULA food-grade soluble cleansing film today.",
+        ctaBtn: "Experience PULA Now",
+        footerText: "© 2026 PULA Beauty Lab · Food-Grade Pullulan Soluble Cleansing Film · All Rights Reserved."
+      },
+      ko: {
+        pageTitle: "PULA 클렌징 필름 · 한 장으로 깨끗하게, 물에 닿는 순간 즉시 용해",
+        brandTag: "식품 등급 수용성 클렌징 필름",
+        navDissolve: "용해 실험실",
+        navSteps: "사용 방법",
+        navWhy: "핵심 강점",
+        navIng: "안심 성분",
+        navPricing: "제품 구성",
+        heroPill: "FOOD × BEAUTY FUSION · 혁신적인 고체 클렌징",
+        heroTitle: "한 장으로 깨끗하게,<br>물에 닿으면 즉시 용해.",
+        heroLead: "식품 등급 풀루란(Pullulan) 다당류 베이스로 만든 초슬림 반투명 드라이 필름. 휴대 시 샐 걱정이 없으며, 물과 만나는 순간 휴면 유효 성분이 깨어나 순한 클렌징 에센스로 변합니다.",
+        heroBtnDemo: "용해 과정 체험하기 →",
+        heroBtnSpec: "제품 구성 보기",
+        badge1: "🌿 식품 등급 풀루란 베이스",
+        badge2: "💧 개별 밀봉 방습 포장",
+        badge3: "🛡️ 전통 방부제 무첨가",
+        mockupCenter: "0.08mm<br>초슬림 드라이 필름",
+        demoEyebrow: "INTERACTIVE LAB · 용해 실험실",
+        demoTitle: "‘드라이 필름에서 에센스로’ 3초의 변화를 직접 확인하세요",
+        demoSubtitle: "아래 버튼을 눌러 물방울을 떨어뜨리고, PULA 필름이 고활성 클렌징 에센스로 녹아드는 과정을 확인해 보세요.",
+        filmLabel: "PULA 드라이 필름",
+        stage0Title: "01 · 드라이 필름 상태: 초경량, 누수 제로, 간편 휴대",
+        stage0Desc: "무수 휴면 신선 보존 기술로 식물성 클렌징 유효 성분을 잠가 주머니나 기내 반입 파우치에도 부담 없이 휴대할 수 있습니다.",
+        stage1Title: "02 · 물과의 접촉: 필름 연화 및 유효 성분 활성화",
+        stage1Desc: "친수성 풀루란 구조가 미온수와 닿는 즉시 수분을 흡수하며 부드럽게 풀어집니다.",
+        stage2Title: "03 · 완전 용해: 클렌징 에센스로 변신하여 부드럽게 마사지",
+        stage2Desc: "잔여감 없이 매끄러운 워터리 에센스로 변해 메이크업과 선크림을 부드럽게 유화시켜 씻어냅니다.",
+        btnDrop: "💧 물방울 떨어뜨리기",
+        btnReset: "↺ 필름 초기화",
+        stepsEyebrow: "HOW TO USE · 초간편 4단계",
+        stepsTitle: "화장솜 없이 손바닥에서 바로 만드는 클렌징 에센스",
+        step1Title: "마른 손으로 꺼내기",
+        step1Desc: "개별 알루미늄 밀봉 파우치를 개봉해 마른 손으로 PULA 필름 1장을 손바닥에 올립니다.",
+        step2Title: "물로 활성화하기",
+        step2Desc: "손바닥에 미온수 약 2~3ml를 더하면 3초 만에 촉촉한 에센스로 녹아듭니다.",
+        step3Title: "롤링 클렌징",
+        step3Desc: "에센스를 마른 얼굴에 펴 바르고 30초간 부드럽게 원을 그리며 메이크업과 노폐물을 녹입니다.",
+        step4Title: "미온수로 헹구기",
+        step4Desc: "미온수로 깨끗이 헹궈내면 당김 없이 촉촉하고 맑은 피부로 마무리됩니다.",
+        whyEyebrow: "WHY PULA · 필름을 선택하는 이유",
+        whyTitle: "깨끗함, 가벼움, 그리고 휴대성의 새로운 기준",
+        why1Title: "식품 등급 필름 테크놀로지",
+        why1Desc: "자연 발효 유래 식품 등급 풀루란을 필름 골격으로 사용하여 민감한 피부도 안심하고 사용할 수 있습니다.",
+        why2Title: "무수 신선 보존, 더 순수한 포뮬러",
+        why2Desc: "기존 액상 리무버의 최대 70%를 차지하는 정제수와 불필요한 방부 체계를 줄여 매번 새것처럼 신선합니다.",
+        why3Title: "여행·운동 필수 포켓 아이템",
+        why3Desc: "0.08mm 두께로 기내 액체류 반입 제한 없이 출장, 캠핑, 헬스장 어디든 가볍게 챙길 수 있습니다.",
+        priceEyebrow: "SPECIFICATIONS · 용량 및 세트 구성",
+        priceTitle: "라이프스타일에 맞는 클렌징 플랜 선택",
+        plan1Name: "트래블 체험팩 · 7매",
+        plan1F1: "개별 방습 알루미늄 파우치 7매입",
+        plan1F2: "단기 출장 및 주말 여행에 최적",
+        plan1F3: "카드지갑이나 미니 백에도 쏙 들어가는 크기",
+        planPop: "베스트 추천",
+        plan2Name: "데일리 박스 · 30매",
+        plan2F1: "30매 먼슬리 박스 + 휴대용 메탈 케이스",
+        plan2F2: "매일 부담 없이 쓰는 합리적인 구성",
+        plan2F3: "데일리 메이크업과 선크림을 한 장으로 말끔하게",
+        plan3Name: "대용량 기프트 세트 · 60매",
+        plan3F1: "30매 본품 × 2박스 + 체험팩 7매 추가 증정",
+        plan3F2: "집과 여행지 모두 넉넉하게 커버",
+        plan3F3: "전용 방수 트래블 워시 파우치 증정",
+        planBtn: "구매하기",
+        ctaTitle: "매번의 클렌징을 맑은 물처럼 가볍게",
+        ctaDesc: "무거운 병과 샐 걱정에서 벗어나, PULA 식품 등급 수용성 클렌징 필름을 지금 경험해 보세요.",
+        ctaBtn: "PULA 클렌징 필름 시작하기",
+        footerText: "© 2026 PULA Beauty Lab · 식품 등급 풀루란 수용성 클렌징 필름 · All Rights Reserved."
+      }
+    };
+
+    function setLanguage(lang) {
+      const dict = translations[lang] || translations.zh;
+      document.documentElement.setAttribute('data-lang', lang);
+      document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : lang);
+      document.title = dict.pageTitle;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-lang-btn') === lang);
+      });
+
+      try {
+        localStorage.setItem('pula_lang', lang);
+      } catch (e) {}
+    }
+
+    // Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      themeToggle.textContent = next === 'dark' ? '☀' : '◐';
+    });
+
+    // Scroll Progress
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById('progressBar').style.width = pct + '%';
+    });
+
+    // Reveal Observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Interactive Dissolution Demo Logic
+    let demoTimers = [];
+
+    function clearDemoTimers() {
+      demoTimers.forEach(t => clearTimeout(t));
+      demoTimers = [];
+    }
+
+    function setStage(idx) {
+      clearDemoTimers();
+      const film = document.getElementById('filmSheet');
+      const pool = document.getElementById('essencePool');
+
+      [0, 1, 2].forEach(i => {
+        document.getElementById('stage' + i).classList.toggle('active', i === idx);
+      });
+
+      film.className = 'film-sheet';
+      pool.className = 'essence-pool';
+
+      if (idx === 1) {
+        film.classList.add('softening');
+      } else if (idx === 2) {
+        film.classList.add('dissolved');
+        pool.classList.add('active');
+      }
+    }
+
+    function triggerDissolve() {
+      resetDemo();
+      const drop = document.getElementById('waterDrop');
+      const ripple = document.getElementById('ripple1');
+
+      void drop.offsetWidth;
+      drop.classList.add('dropping');
+
+      demoTimers.push(setTimeout(() => {
+        ripple.classList.add('active');
+        setStage(1);
+      }, 550));
+
+      demoTimers.push(setTimeout(() => {
+        setStage(2);
+      }, 1450));
+    }
+
+    function resetDemo() {
+      clearDemoTimers();
+      const drop = document.getElementById('waterDrop');
+      const ripple = document.getElementById('ripple1');
+      drop.classList.remove('dropping');
+      ripple.classList.remove('active');
+      setStage(0);
+    }
+
+    // Initialize saved language
+    (function init() {
+      let saved = 'zh';
+      try {
+        saved = localStorage.getItem('pula_lang') || 'zh';
+      } catch (e) {}
+      setLanguage(saved);
+    })();
+  </script>
+</body>
+</html>
